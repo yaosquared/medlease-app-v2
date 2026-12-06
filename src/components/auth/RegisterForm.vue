@@ -116,6 +116,7 @@ const errorMessage = computed(() => (error.value ? getApiErrorMessages(error.val
               :icon="showPasswords ? 'i-lucide-eye-off' : 'i-lucide-eye'"
               :aria-label="showPasswords ? 'Hide password' : 'Show password'"
               @click="showPasswords = !showPasswords"
+              class="cursor-pointer"
             />
           </template>
         </UInput>
@@ -135,6 +136,9 @@ const errorMessage = computed(() => (error.value ? getApiErrorMessages(error.val
               :icon="showPasswords ? 'i-lucide-eye-off' : 'i-lucide-eye'"
               :aria-label="showPasswords ? 'Hide password' : 'Show password'"
               @click="showPasswords = !showPasswords"
+              :ui="{
+                base: 'text-sm cursor-pointer',
+              }"
             />
           </template>
         </UInput>
@@ -152,7 +156,7 @@ const errorMessage = computed(() => (error.value ? getApiErrorMessages(error.val
           v-model="state.orgType"
           :items="orgType"
           placeholder="Select type"
-          class="w-full"
+          class="w-full cursor-pointer"
           :ui="{ base: 'text-sm' }"
         />
       </UFormField>

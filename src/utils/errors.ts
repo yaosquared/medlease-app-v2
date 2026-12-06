@@ -1,5 +1,5 @@
-import type { AxiosError } from 'axios'
-import type { TApiErrorResponse } from '@/types/api'
+import type { TApiErrorResponse } from "@/types/api"
+import type { AxiosError } from "axios"
 
 export const getApiErrorMessages = (error: unknown): string[] => {
   const err = error as AxiosError<TApiErrorResponse>
@@ -9,8 +9,8 @@ export const getApiErrorMessages = (error: unknown): string[] => {
     return ['Something went wrong.']
   }
 
-  if (data.errors?.length) {
-    return data.errors.flatMap((e) => e.messages)
+  if (data.validationErrors?.length) {
+    return data.validationErrors.flatMap(e => e.messages)
   }
 
   return [data.errorMessage ?? 'Something went wrong.']

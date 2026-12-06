@@ -48,6 +48,23 @@ const typeBadge = computed(() => {
       return { label: 'Unknown', color: 'neutral' as const }
   }
 })
+
+const rejectionReasonLabels: Record<string, string> = {
+  invalid_documents: 'Invalid business registration documents',
+  duplicate_registration: 'Duplicate organization registration',
+  verification_failed: 'Unable to verify organization details',
+  not_eligible: 'Organization does not meet eligibility requirements',
+  fraudulent_submission: 'Suspicious or fraudulent submission',
+}
+
+const rejectionReasonLabel = computed(() => {
+  if (!org.value?.rejectionReason) return '—'
+
+  return (
+    rejectionReasonLabels[org.value.rejectionReason] ??
+    org.value.rejectionReason
+  )
+})
 </script>
 
 <template>
@@ -84,7 +101,7 @@ const typeBadge = computed(() => {
       </div>
       <div v-if="org.rejectionReason">
         <p class="text-dimmed">Rejection Reason</p>
-        <p class="font-medium">{{ org.rejectionReason ?? "—"}}</p>
+        <p class="font-medium">{{ rejectionReasonLabel }}</p>
       </div>
       <div>
         <p class="text-dimmed">Created Date</p>

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { useMutation, useQueryCache } from '@pinia/colada'
 import type { AxiosError } from 'axios'
 
-import { approveOrganization, rejectOrganization } from '@/apis/organizations'
+import { approveOrganization } from '@/apis/organizations'
 import type { TApiErrorResponse } from '@/types/api'
 
 const props = defineProps<{ id: string }>()
@@ -23,28 +23,28 @@ const { mutate: approve, isLoading: isApproving } = useMutation({
   onError: (err: AxiosError<TApiErrorResponse>) => {
     toast.add({
       title: 'Approval failed',
-      description: err?.response?.data?.message ?? 'Something went wrong.',
+      description: err?.response?.data?.errorMessage ?? 'Something went wrong.',
       color: 'error',
     })
   },
   onSettled: () => queryCache.invalidateQueries({ key: ['organization'] }),
 })
 
-const { mutate: reject, isLoading: isRejecting } = useMutation({
-  mutation: () => rejectOrganization(props.id),
-  onSuccess: () => {
-    showRejectModal.value = false
-    toast.add({ title: 'Organization rejected', color: 'success' })
-  },
-  onError: (err: AxiosError<TApiErrorResponse>) => {
-    toast.add({
-      title: 'Rejection failed',
-      description: err?.response?.data?.message ?? 'Something went wrong.',
-      color: 'error',
-    })
-  },
-  onSettled: () => queryCache.invalidateQueries({ key: ['organization'] }),
-})
+// const { mutate: reject, isLoading: isRejecting } = useMutation({
+//   mutation: () => rejectOrganization(props.id),
+//   onSuccess: () => {
+//     showRejectModal.value = false
+//     toast.add({ title: 'Organization rejected', color: 'success' })
+//   },
+//   onError: (err: AxiosError<TApiErrorResponse>) => {
+//     toast.add({
+//       title: 'Rejection failed',
+//       description: err?.response?.data?.errorMessage ?? 'Something went wrong.',
+//       color: 'error',
+//     })
+//   },
+//   onSettled: () => queryCache.invalidateQueries({ key: ['organization'] }),
+// })
 </script>
 
 <template>
@@ -53,7 +53,7 @@ const { mutate: reject, isLoading: isRejecting } = useMutation({
       size="sm"
       color="success"
       :loading="isApproving"
-      :disabled="isApproving || isRejecting"
+      :disabled="isApproving"
       @click="showApproveModal = true"
       class="cursor-pointer"
     >
@@ -68,24 +68,25 @@ const { mutate: reject, isLoading: isRejecting } = useMutation({
       :loading="isApproving"
       @confirm="approve"
     />
+    <!-- :loading="isRejecting"
+    :disabled="isApproving || isRejecting" -->
     <UButton
       size="sm"
       color="error"
-      :loading="isRejecting"
-      :disabled="isApproving || isRejecting"
-      @click="showRejectModal = true"
       class="cursor-pointer"
+      @click="showRejectModal = true"
     >
       Reject
     </UButton>
-    <ConfirmationModal
+    <!-- <ConfirmationModal
       v-model:open="showRejectModal"
       title="Reject Organization"
       message="Are you sure you want to reject this organization? This action cannot be undone."
       confirm-text="Reject"
       confirm-color="error"
-      :loading="isRejecting"
-      @confirm="reject"
-    />
+      /> -->
+      <!-- :loading="isRejecting"
+      @confirm="reject" -->
+    <RejectOrganizationModal v-model:open="showRejectModal" :id="props.id"/>
   </div>
 </template>

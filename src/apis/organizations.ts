@@ -1,5 +1,6 @@
 import api from '@/utils/axios'
 import type { TUpdateOwnOrganizationRequest } from '@/types/organization'
+import type { TRejectOrganizationSchema } from '@/schemas/organization'
 
 export const getOrganizations = async ({
   pageParam = 1,
@@ -28,8 +29,8 @@ export const approveOrganization = async (orgId: string) => {
   return res.data
 }
 
-export const rejectOrganization = async (orgId: string) => {
-  const res = await api.patch(`/api/super-admin/organizations/${orgId}/reject`)
+export const rejectOrganization = async (orgId: string, data: TRejectOrganizationSchema) => {
+  const res = await api.patch(`/api/super-admin/organizations/${orgId}/reject`, data)
   return res.data
 }
 

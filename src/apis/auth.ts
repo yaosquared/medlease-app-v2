@@ -11,3 +11,8 @@ export const register = async (payload: TRegisterSchema) => {
   const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/register`, payload)
   return res.data
 }
+
+export const forgotPassword = async (payload: { email: string }) => {
+  const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/forgot-password`, payload)
+  return res.data
+}

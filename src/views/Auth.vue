@@ -9,6 +9,8 @@ import type { TTabSlug } from '@/types/auth'
 const route = useRoute()
 const router = useRouter()
 
+const showForgotPassword = ref(false)
+
 const selectedTab = ref<TTabSlug>(
   TAB_MAP.includes(route.path.slice(1) as TTabSlug) ? (route.path.slice(1) as TTabSlug) : 'login',
 )
@@ -28,16 +30,28 @@ watch(selectedTab, (slug) => {
 </script>
 
 <template>
-  <!-- <div class="flex flex-col items-center justify-center gap-4 p-4"> -->
-  <UPageCard class="min-w-sm lg:min-w-md max-w-md">
-    <UTabs :items="TAB_NAV" v-model="selectedTab">
-      <template #content>
-        <div class="mt-10">
-          <LoginForm v-if="selectedTab === 'login'" />
-          <RegisterForm v-else-if="selectedTab === 'register'" />
-        </div>
-      </template>
-    </UTabs>
+  <UPageCard class="min-w-sm lg:min-w-lg max-w-md">
+    <template v-if="showForgotPassword">
+      <ForgotPasswordForm @back="showForgotPassword = false" />
+    </template>
+    <template v-else>
+      <UTabs
+        :items="TAB_NAV"
+        v-model="selectedTab"
+        :ui="{
+          trigger: 'cursor-pointer'
+        }"
+      >
+        <template #content>
+          <div class="mt-10">
+            <LoginForm
+              v-if="selectedTab === 'login'"
+              @forgot-password="showForgotPassword = true"
+            />
+            <RegisterForm v-else-if="selectedTab === 'register'" />
+          </div>
+        </template>
+      </UTabs>
+    </template>
   </UPageCard>
-  <!-- </div> -->
 </template>

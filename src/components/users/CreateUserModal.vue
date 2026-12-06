@@ -39,9 +39,11 @@ const {
     toast.add({ title: data?.message ?? 'User created successfully', color: 'success' })
   },
   onError: (err: AxiosError<TApiErrorResponse>) => {
+    const messages = getApiErrorMessages(err)
+
     toast.add({
       title: 'Failed to create user',
-      description: err?.response?.data?.message ?? 'Something went wrong.',
+      description: messages.join('\n'),
       color: 'error',
     })
   },
@@ -152,3 +154,13 @@ const errorMessage = computed(() => (error.value ? getApiErrorMessages(error.val
     </template>
   </UModal>
 </template>
+
+<style scoped>
+  :deep(input::-ms-reveal) {
+    display: none;
+  }
+
+  :deep(input::-ms-clear) {
+    display: none;
+  }
+</style>

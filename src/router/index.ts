@@ -33,6 +33,7 @@ const router = createRouter({
     { path: '/', redirect: '/login' },
     { path: '/login', component: Auth, meta: { guestOnly: true, layout: 'auth' } },
     { path: '/register', component: Auth, meta: { guestOnly: true, layout: 'auth' } },
+    { path: '/forgot-password', component: Auth, meta: { guestOnly: true, layout: 'auth' } },
     {
       path: '/dashboard',
       component: Dashboard,

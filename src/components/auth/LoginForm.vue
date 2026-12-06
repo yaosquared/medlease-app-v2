@@ -17,6 +17,10 @@ const toast = useToast()
 const router = useRouter()
 const route = useRoute()
 
+const emit = defineEmits<{
+  forgotPassword: []
+}>()
+
 const fields = [
   {
     name: 'username',
@@ -67,19 +71,33 @@ const errorMessage = computed(() => (error.value ? getApiErrorMessages(error.val
 </script>
 
 <template>
-  <UAuthForm
-    :schema="loginSchema"
-    :fields="fields"
-    title="Login"
-    description="Enter your credentials to access your account."
-    icon="i-lucide-user"
-    :submit="{ label: isLoading ? 'Signing in...' : 'Sign In' }"
-    @submit="onSubmit"
-  >
-    <template #validation>
-      <ApiErrorAlert :messages="errorMessage" />
-    </template>
-  </UAuthForm>
+  <div class="flex flex-col gap-4">
+    <UAuthForm
+      :schema="loginSchema"
+      :fields="fields"
+      title="Login"
+      description="Enter your credentials to access your account."
+      icon="i-lucide-user"
+      :submit="{
+        label: isLoading ? 'Signing in...' : 'Sign In',
+        class: 'cursor-pointer'
+      }"
+      @submit="onSubmit"
+    >
+      <template #validation>
+        <ApiErrorAlert :messages="errorMessage" />
+      </template>
+    </UAuthForm>
+    <UButton
+      variant="ghost"
+      block
+      class="cursor-pointer"
+      @click="emit('forgotPassword')"
+    >
+      Forgot password?
+    </UButton>
+  </div>
+
 </template>
 
 <style scoped>

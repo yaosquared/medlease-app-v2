@@ -1,7 +1,7 @@
 export type TApiErrorResponse = {
   success: boolean
-  errorMessage: string
-  errors?: {
+  errorMessage?: string
+  validationErrors?: {
     field: string
     messages: string[]
   }[]

@@ -40,7 +40,7 @@ const { mutate, asyncStatus, error } = useMutation({
   onError: (err: AxiosError<TApiErrorResponse>) => {
     toast.add({
       title: 'Update failed',
-      description: err?.response?.data?.message ?? 'Something went wrong.',
+      description: err?.response?.data?.errorMessage ?? 'Something went wrong.',
       color: 'error',
     })
   },

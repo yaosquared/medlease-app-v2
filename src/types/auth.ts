@@ -1,10 +1,11 @@
 import type { z } from 'zod'
 
-import type { loginSchema, registerSchema } from '@/schemas/auth'
+import type { forgotPasswordSchema, loginSchema, registerSchema } from '@/schemas/auth'
 import type { TAB_MAP } from '@/constants/auth'
 
 export type TLoginSchema = z.output<typeof loginSchema>
 export type TRegisterSchema = z.output<typeof registerSchema>
+export type TForgotPasswordSchema = z.output<typeof forgotPasswordSchema>
 export type TTabSlug = (typeof TAB_MAP)[number]
 
 export type IJwtPayload = {
